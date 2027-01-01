@@ -14,9 +14,13 @@ class DeathPoolTests(unittest.TestCase):
             """{
               "year": 2026,
               "title": "Test Year",
-              "participants": [{
-                "name": "Test Player",
-                "picks": [{"character": "Dead Person", "series": "Show", "dead": true}]
+              "players": ["Test Player", "Other Player"],
+              "picks": [{
+                "position": 1,
+                "player": "Test Player",
+                "selection": "Dead Person",
+                "series": "Show",
+                "dead": true
               }]
             }""",
             encoding="utf-8",
@@ -40,6 +44,8 @@ class DeathPoolTests(unittest.TestCase):
         self.assertIn(b"Test Player", response.data)
         self.assertIn(b"1 point", response.data)
         self.assertIn(b"DEAD", response.data)
+        self.assertIn(b"Draft order", response.data)
+        self.assertIn(b"Dead Person", response.data)
 
     def test_unknown_year_is_404(self):
         response = self.client.get("/year/1999")

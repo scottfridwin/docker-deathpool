@@ -1,112 +1,123 @@
 :root {
-  --hot-pink: #ff00cc;
-  --lime: #66ff66;
-  --cyan: #33ffff;
-  --navy: #000080;
+  --ink: #24262b;
+  --paper: #f4f1e8;
+  --navy: #263b57;
+  --burgundy: #7a3035;
+  --line: #aaa69a;
+  --dead: #ead8d8;
+  --alive: #dce6dc;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  color: #111;
-  background-color: #111;
-  background-image:
-    radial-gradient(#777 1px, transparent 1px),
-    linear-gradient(135deg, #222 25%, #111 25%, #111 50%, #222 50%, #222 75%, #111 75%);
-  background-size: 8px 8px, 32px 32px;
-  font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
+  color: var(--ink);
+  background-color: #dedbd1;
+  background-image: url("/static/skulls.svg");
+  background-repeat: repeat;
+  background-size: 96px 96px;
+  font-family: "Trebuchet MS", Arial, sans-serif;
 }
 
 .page {
   width: min(960px, calc(100% - 24px));
   margin: 12px auto;
-  border: 5px ridge #ccc;
-  background: #ffffcc;
-  box-shadow: 12px 12px 0 #ff00cc;
+  border: 4px double var(--ink);
+  background: var(--paper);
+  box-shadow: 8px 8px 0 rgba(36, 38, 43, 0.35);
 }
 
 header {
   text-align: center;
-  border-bottom: 4px double #000;
-  background:
-    repeating-linear-gradient(45deg, #66ff66 0 10px, #33ffff 10px 20px);
+  border-bottom: 3px solid var(--ink);
+  background: #c7c8c2;
 }
 
 header marquee {
   padding: 4px;
-  color: white;
-  background: #800000;
+  color: #fff;
+  background: var(--burgundy);
   font-family: "Courier New", monospace;
   font-weight: bold;
 }
 
 header h1 {
-  margin: 12px 0 4px;
-  font-size: clamp(2rem, 8vw, 4rem);
+  margin: 12px 8px 4px;
+  font-size: clamp(1.8rem, 7vw, 3.5rem);
   line-height: 1;
-  text-shadow: 3px 3px 0 #ff00cc, 6px 6px 0 #33ffff;
+  text-shadow: 2px 2px 0 #fff;
 }
 
-header h1 a { color: #000080; }
-.tagline { font-weight: bold; color: #800000; }
+header h1 a { color: var(--navy); text-decoration: none; }
+.tagline { font-weight: bold; color: var(--burgundy); }
 
 nav {
   padding: 8px;
   text-align: center;
-  background: #000080;
+  background: var(--navy);
   color: #fff;
-  border-bottom: 3px solid #ff00cc;
+  border-bottom: 2px solid var(--ink);
 }
 
-nav a { color: #66ff66; font-weight: bold; }
+nav a { color: #fff; font-weight: bold; }
 main { min-height: 500px; padding: 18px; }
 footer { text-align: center; padding: 10px; background: #ddd; }
 .counter { font-family: monospace; }
 
 h2 {
-  color: #800000;
-  text-decoration: underline;
-  background: linear-gradient(90deg, #fff 0 70%, #ff00cc 70%);
+  color: var(--burgundy);
+  border-bottom: 2px solid var(--line);
   padding: 4px;
 }
 
-h3 { border-bottom: 2px dotted #800000; }
-a:visited { color: #800080; }
-a:hover { background: #ffff00; color: #f00; }
+h3 { border-bottom: 1px dotted var(--line); }
+a:visited { color: #5d4c65; }
+a:hover { background: #ddd8c6; }
 
-.welcome { border: 3px dashed #800080; background: #fff; }
-.corner { width: 70px; font-size: 48px; text-align: center; color: #fff; background: #800080; }
+.welcome { border: 2px solid var(--line); background: #fff; }
+.corner { width: 70px; font-size: 48px; text-align: center; color: #fff; background: var(--navy); }
 .year-list { font-size: 1.25rem; line-height: 2; }
 
 .leaderboard, .picks {
   width: 100%;
-  border: 3px outset #ccc;
+  border: 2px solid var(--line);
   background: white;
   border-collapse: collapse;
 }
 
 .leaderboard th, .picks th {
-  background: #000080;
+  background: var(--navy);
   color: white;
-  border: 2px outset #ccc;
+  border: 1px solid #fff;
 }
 
 .leaderboard td, .picks td { border: 1px solid #999; }
-.leaderboard tr:nth-child(even) { background: #ccffff; }
-.score { text-align: center; font-size: 1.4rem; color: #800000; }
-.status { border: 2px dotted #800000; padding: 8px; background: #fff; }
+.leaderboard tr:nth-child(even) { background: #e9edf0; }
+.score { text-align: center; font-size: 1.4rem; color: var(--burgundy); }
+.status { border: 1px solid var(--line); padding: 8px; background: #fff; }
 .player { margin-top: 28px; }
-.picks tr.dead { background: #ffcccc; }
-.picks tr.dead td:first-child::after { content: " X"; color: #c00; font-weight: bold; }
-.picks tr.alive { background: #ccffcc; }
-blockquote { border: 3px groove #999; background: #fff; padding: 10px; }
+.draft-order { margin-top: 24px; }
+.picks tr.dead { background: var(--dead); }
+.picks tr.dead td:first-child::after { content: " X"; color: var(--burgundy); font-weight: bold; }
+.picks tr.alive { background: var(--alive); }
+blockquote { border: 2px solid var(--line); background: #fff; padding: 10px; }
 pre { overflow-x: auto; border: 2px inset #aaa; background: #eee; padding: 12px; }
 
 @media (max-width: 600px) {
   .page { width: calc(100% - 12px); margin: 6px auto; }
-  main { padding: 10px; }
-  nav { line-height: 1.8; }
-  .picks { font-size: 0.82rem; }
-  .picks th, .picks td { padding: 3px; }
+  main { padding: 10px; overflow-x: hidden; }
+  nav { line-height: 1.8; padding: 6px 4px; }
+  nav a { display: inline-block; margin: 0 2px; }
+  header marquee { font-size: 0.8rem; }
+  .leaderboard, .picks { table-layout: fixed; font-size: 0.78rem; }
+  .leaderboard th, .leaderboard td,
+  .picks th, .picks td { padding: 5px 3px; overflow-wrap: anywhere; }
+  .draft-picks th:nth-child(1), .draft-picks td:nth-child(1) { width: 12%; }
+  .draft-picks th:nth-child(2), .draft-picks td:nth-child(2) { width: 20%; }
+  .draft-picks th:nth-child(4), .draft-picks td:nth-child(4) { width: 20%; }
+  .welcome { display: block; }
+  .welcome tr, .welcome td { display: block; width: 100%; }
+  .welcome .corner { width: 100%; height: 54px; }
+  blockquote { margin-left: 0; margin-right: 0; }
 }

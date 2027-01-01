@@ -41,23 +41,45 @@ def index():
 @app.route("/year/<int:year>")
 def year_page(year):
     data = load_year(year)
+    draft_picks = data.get("picks")
     participants = []
-    for participant in data.get("participants", []):
-        picks = participant.get("picks", [])
-        score = sum(1 for pick in picks if pick.get("dead") is True)
-        participants.append(
-            {
-                **participant,
-                "score": score,
-                "picks": sorted(
-                    picks,
-                    key=lambda pick: (
-                        0 if pick.get("dead") is True else 1,
-                        str(pick.get("character", "")).lower(),
-                    ),
-                ),
-            }
-        )
+    if draft_picks is not None:
+        player_names = data.get("players", [])
+        known_players = list(dict.fromkeys(player_names))
+        for pick in draft_picks:
+            player = pick.get("player")
+            if player not in known_players:
+                known_players.append(player)
+        for player in known_players:
+            player_picks = [
+                {
+                    "character": pick.get("selection", ""),
+                    "series": pick.get("series"),
+                    "dead": pick.get("dead") is True,
+                    "notes": pick.get("notes"),
+                    "position": pick.get("position"),
+                }
+                for pick in draft_picks
+                if pick.get("player") == player
+            ]
+            player_picks.sort(key=lambda pick: pick["position"] or 0)
+            participants.append(
+                {
+                    "name": player,
+                    "score": sum(1 for pick in player_picks if pick["dead"]),
+                    "picks": player_picks,
+                }
+            )
+    else:
+        for participant in data.get("participants", []):
+            picks = participant.get("picks", [])
+            participants.append(
+                {
+                    **participant,
+                    "score": sum(1 for pick in picks if pick.get("dead") is True),
+                    "picks": picks,
+                }
+            )
     participants.sort(
         key=lambda participant: (-participant["score"], participant["name"].lower())
     )

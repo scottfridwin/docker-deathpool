@@ -3,45 +3,39 @@
   "title": "The 2026 Fictional Character Death Pool",
   "status": "Complete",
   "summary": "A bold year of terrible decisions and even more terrible fictional plot armor.",
-  "participants": [
+  "players": ["Alex", "Sam", "Jamie"],
+  "picks": [
     {
-      "name": "Alex",
-      "picks": [
-        {
-          "character": "Captain Example",
-          "series": "The Fifth Star",
-          "dead": true,
-          "notes": "Fell dramatically out of frame."
-        },
-        {
-          "character": "Morgan Gray",
-          "series": "Gray Season",
-          "dead": false,
-          "notes": "Unreasonably persistent."
-        }
-      ]
+      "position": 1,
+      "player": "Alex",
+      "selection": "Captain Example",
+      "series": "The Fifth Star",
+      "dead": true,
+      "notes": "Fell dramatically out of frame."
     },
     {
-      "name": "Sam",
-      "picks": [
-        {
-          "character": "The Professor",
-          "series": "The Brass Library",
-          "dead": true,
-          "notes": "The prophecy was annoyingly accurate."
-        }
-      ]
+      "position": 2,
+      "player": "Sam",
+      "selection": "The Professor",
+      "series": "The Brass Library",
+      "dead": true,
+      "notes": "The prophecy was annoyingly accurate."
     },
     {
-      "name": "Jamie",
-      "picks": [
-        {
-          "character": "Rook",
-          "series": "Castle Static",
-          "dead": false,
-          "notes": "Still standing by the end credits."
-        }
-      ]
+      "position": 3,
+      "player": "Alex",
+      "selection": "Morgan Gray",
+      "series": "Gray Season",
+      "dead": false,
+      "notes": "Unreasonably persistent."
+    },
+    {
+      "position": 4,
+      "player": "Jamie",
+      "selection": "Rook",
+      "series": "Castle Static",
+      "dead": false,
+      "notes": "Still standing by the end credits."
     }
   ]
 }

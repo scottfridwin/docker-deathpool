@@ -15,20 +15,17 @@
 <p>The website is controlled entirely by JSON files in <code>data/years/</code>. Restarting the container is not required; refresh the page after editing.</p>
 <pre>{
   "year": 2027,
-  "title": "2027 Death Pool",
+  "title": "The 2027 Death Pool",
   "status": "In progress",
   "summary": "Optional page summary.",
-  "participants": [
+  "players": ["S", "A", "M", "D"],
+  "picks": [
     {
-      "name": "Player Name",
-      "picks": [
-        {
-          "character": "Character Name",
-          "series": "Series Name",
-          "dead": false,
-          "notes": "Optional note"
-        }
-      ]
+      "position": 1,
+      "player": "S",
+      "selection": "Character Name",
+      "dead": false,
+      "notes": "Optional note"
     }
   ]
 }</pre>

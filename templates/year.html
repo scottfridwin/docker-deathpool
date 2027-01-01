@@ -23,6 +23,27 @@
   </tbody>
 </table>
 
+{% if data.picks is defined %}
+<section class="draft-order">
+  <h3>Draft order</h3>
+  <table class="picks draft-picks" cellspacing="2" cellpadding="4">
+    <thead>
+      <tr><th>#</th><th>Player</th><th>Selection</th><th>Result</th></tr>
+    </thead>
+    <tbody>
+      {% for pick in data.picks | sort(attribute='position') %}
+      <tr class="{{ 'dead' if pick.dead else 'alive' }}">
+        <td>{{ pick.position }}</td>
+        <td><b>{{ pick.player }}</b></td>
+        <td>{{ pick.selection }}</td>
+        <td>{% if pick.dead %}DEAD{% else %}Survived{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
 {% for participant in participants %}
 <section class="player">
   <h3>{{ participant.name }} -- {{ participant.score }} point{{ "" if participant.score == 1 else "s" }}</h3>

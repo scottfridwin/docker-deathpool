@@ -50,17 +50,15 @@ Create `data/years/2027.json` using the example below:
   "title": "The 2027 Fictional Character Death Pool",
   "status": "In progress",
   "summary": "Optional page summary.",
-  "participants": [
+  "players": ["S", "A", "M", "D"],
+  "picks": [
     {
-      "name": "Player Name",
-      "picks": [
-        {
-          "character": "Character Name",
-          "series": "Series Name",
-          "dead": false,
-          "notes": "Optional note"
-        }
-      ]
+      "position": 1,
+      "player": "S",
+      "selection": "Character Name",
+      "series": "Optional series",
+      "dead": false,
+      "notes": "Optional note"
     }
   ]
 }
