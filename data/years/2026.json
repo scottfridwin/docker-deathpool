@@ -1,41 +1,33 @@
 {
   "year": 2026,
-  "title": "The 2026 Fictional Character Death Pool",
+  "title": "The 2026 Death Pool",
   "status": "Complete",
-  "summary": "A bold year of terrible decisions and even more terrible fictional plot armor.",
-  "players": ["Alex", "Sam", "Jamie"],
+  "summary": "A bold year of terrible decisions.",
+  "players": [
+    "Alex",
+    "Sam",
+    "Jamie"
+  ],
   "picks": [
     {
       "position": 1,
       "player": "Alex",
-      "selection": "Captain Example",
-      "series": "The Fifth Star",
-      "dead": true,
-      "notes": "Fell dramatically out of frame."
+      "selection": "Captain Example"
     },
     {
       "position": 2,
       "player": "Sam",
-      "selection": "The Professor",
-      "series": "The Brass Library",
-      "dead": true,
-      "notes": "The prophecy was annoyingly accurate."
+      "selection": "The Professor"
     },
     {
       "position": 3,
       "player": "Alex",
-      "selection": "Morgan Gray",
-      "series": "Gray Season",
-      "dead": false,
-      "notes": "Unreasonably persistent."
+      "selection": "Morgan Gray"
     },
     {
       "position": 4,
       "player": "Jamie",
-      "selection": "Rook",
-      "series": "Castle Static",
-      "dead": false,
-      "notes": "Still standing by the end credits."
+      "selection": "Rook"
     }
   ]
 }
