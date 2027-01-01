@@ -1,0 +1,14 @@
+services:
+  deathpool:
+    image: ghcr.io/scottfridwin/deathpool:1
+    container_name: deathpool
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

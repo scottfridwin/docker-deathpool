@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<table class="welcome" width="100%">
+  <tr>
+    <td class="corner">W</td>
+    <td>
+      <h2>Welcome, doomed friends!</h2>
+      <p>This is the official archive of our completely respectful and totally normal fictional-character picking contest.</p>
+    </td>
+  </tr>
+</table>
+
+<h2>Choose a year:</h2>
+{% if years %}
+<ul class="year-list">
+  {% for year in years %}
+  <li><a href="/year/{{ year }}">>>> The {{ year }} Death Pool <<<</a></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p><b>No years found!</b> Add a JSON file under <code>data/years/</code>.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}About the Death Pool{% endblock %}
+
+{% block content %}
+<h2>Rules for this imaginary contest</h2>
+<ol>
+  <li>Draft fictional characters from shows, movies, books, games, or other stories.</li>
+  <li>One year equals one roster of picks.</li>
+  <li>Each character who dies during the year earns one point for that player's roster.</li>
+  <li>Still living at year's end earns zero points.</li>
+  <li>Actual or fictional loss of life is not a commentary on real people.</li>
+</ol>
+
+<h2>Editing results</h2>
+<p>The website is controlled entirely by JSON files in <code>data/years/</code>. Restarting the container is not required; refresh the page after editing.</p>
+<pre>{
+  "year": 2027,
+  "title": "2027 Death Pool",
+  "status": "In progress",
+  "summary": "Optional page summary.",
+  "participants": [
+    {
+      "name": "Player Name",
+      "picks": [
+        {
+          "character": "Character Name",
+          "series": "Series Name",
+          "dead": false,
+          "notes": "Optional note"
+        }
+      ]
+    }
+  ]
+}</pre>
+{% endblock %}

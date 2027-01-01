@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/renovate",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "prCreation": "immediate",
+  "automerge": true,
+  "automergeType": "pr",
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "osvVulnerabilityAlerts": true,
+  "assignees": ["scottfridwin"]
+}

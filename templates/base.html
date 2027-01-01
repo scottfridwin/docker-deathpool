@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Fictional Character Death Pool{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <marquee scrollamount="3" behavior="alternate">*** THE ANNUAL FICTIONAL CHARACTER DEATH POOL ***</marquee>
+      <h1><a href="/">DEATH POOL RESULTS</a></h1>
+      <p class="tagline">~ totally not responsible for any emotional damage ~</p>
+    </header>
+
+    <nav>
+      <a href="/">Home</a>
+      {% for year in years %}
+      | <a href="/year/{{ year }}">{{ year }}</a>
+      {% endfor %}
+      | <a href="/about">About / Rules</a>
+    </nav>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+      <hr>
+      <p>Made with HTML. Please view with Netscape Navigator 4.0.</p>
+      <p class="counter">You are visitor number <b>0001337</b></p>
+    </footer>
+  </div>
+</body>
+</html>

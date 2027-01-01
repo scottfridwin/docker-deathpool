@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ data.year }} Death Pool Results{% endblock %}
+
+{% block content %}
+<h2>{{ data.title or (data.year ~ " Results") }}</h2>
+<p class="status">Status: <b>{{ data.status or "Complete" }}</b></p>
+{% if data.summary %}
+<blockquote>{{ data.summary }}</blockquote>
+{% endif %}
+
+<table class="leaderboard" cellspacing="4" cellpadding="6">
+  <thead>
+    <tr><th>Rank</th><th>Player</th><th>Deaths</th></tr>
+  </thead>
+  <tbody>
+    {% for participant in participants %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td><b>{{ participant.name }}</b></td>
+      <td class="score">{{ participant.score }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% for participant in participants %}
+<section class="player">
+  <h3>{{ participant.name }} -- {{ participant.score }} point{{ "" if participant.score == 1 else "s" }}</h3>
+  {% if participant.picks %}
+  <table class="picks" cellspacing="2" cellpadding="4">
+    <thead>
+      <tr><th>Character</th><th>Series</th><th>Result</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      {% for pick in participant.picks %}
+      <tr class="{{ 'dead' if pick.dead else 'alive' }}">
+        <td><b>{{ pick.character }}</b></td>
+        <td>{{ pick.series or "-" }}</td>
+        <td>{% if pick.dead %}DEAD{% else %}Survived{% endif %}</td>
+        <td>{{ pick.notes or "-" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No picks recorded.</p>
+  {% endif %}
+</section>
+{% endfor %}
+{% endblock %}
