@@ -10,7 +10,7 @@
 
 <table class="leaderboard" cellspacing="4" cellpadding="6">
   <thead>
-    <tr><th>Rank</th><th>Player</th><th>Deaths</th></tr>
+    <tr><th>Rank</th><th>Player</th><th>Score</th><th>YUC</th></tr>
   </thead>
   <tbody>
     {% for participant in participants %}
@@ -18,6 +18,7 @@
       <td>{{ loop.index }}</td>
       <td><b>{{ participant.name }}</b></td>
       <td class="score">{{ participant.score }}</td>
+      <td class="score">{{ participant.yuc }}</td>
     </tr>
     {% endfor %}
   </tbody>
@@ -28,7 +29,7 @@
   <h3>Draft order</h3>
   <table class="picks draft-picks" cellspacing="2" cellpadding="4">
     <thead>
-      <tr><th>#</th><th>Player</th><th>Selection</th><th>Result</th></tr>
+      <tr><th>#</th><th>Player</th><th>Selection</th></tr>
     </thead>
     <tbody>
       {% for pick in data.picks | sort(attribute='position') %}
@@ -36,7 +37,6 @@
         <td>{{ pick.position }}</td>
         <td><b>{{ pick.player }}</b></td>
         <td>{{ pick.selection }}</td>
-        <td>{% if pick.dead %}DEAD{% else %}Survived{% endif %}</td>
       </tr>
       {% endfor %}
     </tbody>
@@ -50,15 +50,12 @@
   {% if participant.picks %}
   <table class="picks" cellspacing="2" cellpadding="4">
     <thead>
-      <tr><th>Character</th><th>Series</th><th>Result</th><th>Notes</th></tr>
+      <tr><th>Character</th></tr>
     </thead>
     <tbody>
       {% for pick in participant.picks %}
       <tr class="{{ 'dead' if pick.dead else 'alive' }}">
         <td><b>{{ pick.character }}</b></td>
-        <td>{{ pick.series or "-" }}</td>
-        <td>{% if pick.dead %}DEAD{% else %}Survived{% endif %}</td>
-        <td>{{ pick.notes or "-" }}</td>
       </tr>
       {% endfor %}
     </tbody>

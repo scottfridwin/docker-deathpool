@@ -1,10 +1,11 @@
 import json
+import os
 from pathlib import Path
 
 from flask import Flask, abort, render_template
 
 app = Flask(__name__)
-DATA_DIR = Path(app.config.setdefault("DATA_DIR", "/app/data"))
+DATA_DIR = Path(os.environ.get("DATA_DIR", "/app/data"))
 
 
 def load_year(year):

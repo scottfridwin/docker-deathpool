@@ -5,7 +5,7 @@
 [![Image](https://img.shields.io/badge/image-ghcr.io-blue?logo=docker)](https://github.com/scottfridwin/docker-deathpool/pkgs/container/deathpool)
 [![License](https://img.shields.io/github/license/scottfridwin/docker-deathpool)](LICENSE)
 
-A static, containerized results site for an annual fictional-character death pool. The intentionally low-effort 1999-style interface is supplied by an HTML/CSS Flask app, with yearly drafts and outcomes stored in JSON files.
+A static, containerized results site for an annual death pool. The intentionally low-effort 1999-style interface is supplied by an HTML/CSS Flask app, with yearly drafts and outcomes stored in JSON files.
 
 > [!NOTE]
 > **AI disclosure:** This project is built and maintained with substantial help from AI coding assistants (GitHub Copilot). Review the code and test it in your own environment before relying on it.
@@ -13,7 +13,7 @@ A static, containerized results site for an annual fictional-character death poo
 ## Features
 
 - One sub-page per year under `/year/<year>`
-- JSON-controlled players, character picks, outcomes, notes, and summaries
+- JSON-controlled data
 - Automatic per-player scores and ranked leaderboard
 - Tacky early-internet styling
 - No login or user database; run behind Authentik or another authenticating proxy
@@ -47,24 +47,24 @@ Create `data/years/2027.json` using the example below:
 ```json
 {
   "year": 2027,
-  "title": "The 2027 Fictional Character Death Pool",
+  "title": "The 2027 Death Pool",
   "status": "In progress",
   "summary": "Optional page summary.",
-  "players": ["S", "A", "M", "D"],
+  "draft_date": "2026-12-31",
   "picks": [
     {
       "position": 1,
-      "player": "S",
-      "selection": "Character Name",
-      "series": "Optional series",
-      "dead": false,
-      "notes": "Optional note"
+      "player": "P1",
+      "selection": "John Doe"
+    },
+    {
+      "position": 2,
+      "player": "P2",
+      "selection": "Jane Doe"
     }
   ]
 }
 ```
-
-Set `dead` to `true` when a character dies. The app automatically gives that player one point. Refresh the site to see the update; no build or restart is required for source-tree JSON changes.
 
 To keep custom data when deploying the container, mount the data directory:
 
@@ -75,12 +75,12 @@ volumes:
 
 ## Endpoints
 
-| Method and path | Purpose |
-| --- | --- |
-| `GET /` | Year list |
+| Method and path    | Purpose                      |
+| ------------------ | ---------------------------- |
+| `GET /`            | Year list                    |
 | `GET /year/<year>` | Draft and results for a year |
-| `GET /about` | Rules and JSON format |
-| `GET /health` | Health check |
+| `GET /about`       | Rules and JSON format        |
+| `GET /health`      | Health check                 |
 
 ## Security
 

@@ -2,28 +2,34 @@
 {% block title %}About the Death Pool{% endblock %}
 
 {% block content %}
-<h2>Rules for this imaginary contest</h2>
+<h2>Rules for this macabre contest</h2>
 <ol>
-  <li>Draft fictional characters from shows, movies, books, games, or other stories.</li>
-  <li>One year equals one roster of picks.</li>
-  <li>Each character who dies during the year earns one point for that player's roster.</li>
+  <li>Draft anyone with a wikipedia page <i>at the time of draft</i>.</li>
+  <li>Each person who dies during the calendar year earns one point for their team.</li>
+  <li>The age of the deceased at their time of death is used as a tiebreaker value. This is calculated as "years under a century" or YUC.</li>
   <li>Still living at year's end earns zero points.</li>
-  <li>Actual or fictional loss of life is not a commentary on real people.</li>
+  <li>Social picks give points to everyone!</li>
 </ol>
 
-<h2>Editing results</h2>
+<h2>Data format</h2>
 <p>The website is controlled entirely by JSON files in <code>data/years/</code>. Restarting the container is not required; refresh the page after editing.</p>
 <pre>{
   "year": 2027,
   "title": "The 2027 Death Pool",
   "status": "In progress",
   "summary": "Optional page summary.",
-  "players": ["S", "A", "M", "D"],
+  "draft_date": "1999-12-31",
   "picks": [
     {
       "position": 1,
       "player": "S",
-      "selection": "Character Name"
+      "selection": "John Doe"
+    }
+  ],
+  "socials": [
+    {
+      "selection": "Jane Doe",
+      "value": "100"
     }
   ]
 }</pre>
