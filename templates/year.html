@@ -38,14 +38,15 @@
   <h3>Draft order</h3>
   <table class="picks draft-picks" cellspacing="2" cellpadding="4">
     <thead>
-      <tr><th>#</th><th>Player</th><th>Selection</th></tr>
+      <tr><th>#</th><th>Player</th><th>Selection</th><th>Status</th></tr>
     </thead>
     <tbody>
       {% for pick in draft_picks | sort(attribute='position') %}
       <tr class="{{ pick.status }}">
         <td>{{ pick.position }}</td>
         <td><b>{{ pick.player }}</b></td>
-        <td>{{ pick.selection }} {{ pick_status(pick) }}</td>
+        <td>{{ pick.selection }}</td>
+        <td>{{ pick_status(pick) }}</td>
       </tr>
       {% endfor %}
     </tbody>
@@ -72,25 +73,28 @@
 </section>
 {% endif %}
 
-{% for participant in participants %}
-<section class="player">
-  <h3>{{ participant.name }} -- {{ participant.score }} point{{ "" if participant.score == 1 else "s" }}</h3>
-  {% if participant.picks %}
-  <table class="picks" cellspacing="2" cellpadding="4">
-    <thead>
-      <tr><th>Character</th></tr>
-    </thead>
-    <tbody>
-      {% for pick in participant.picks %}
-      <tr class="{{ pick.status }}">
-        <td><b>{{ pick.character }}</b> {{ pick_status(pick) }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  {% else %}
-  <p>No picks recorded.</p>
-  {% endif %}
-</section>
-{% endfor %}
+<div class="rosters">
+  {% for participant in participants %}
+  <section class="player">
+    <h3>{{ participant.name }} -- {{ participant.score }} point{{ "" if participant.score == 1 else "s" }}</h3>
+    {% if participant.picks %}
+    <table class="picks" cellspacing="2" cellpadding="4">
+      <thead>
+        <tr><th>Selection</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for pick in participant.picks %}
+        <tr class="{{ pick.status }}">
+          <td><b>{{ pick.character }}</b></td>
+          <td>{{ pick_status(pick) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>No picks recorded.</p>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
 {% endblock %}
