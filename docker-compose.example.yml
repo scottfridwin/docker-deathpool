@@ -11,4 +11,27 @@ services:
       - no-new-privileges:true
     ports:
       - "8080:8080"
+    volumes:
+      - ./data:/app/data:ro
+      - research-work:/work:ro
     restart: unless-stopped
+
+  researcher:
+    image: ghcr.io/scottfridwin/deathpool-researcher:1
+    container_name: deathpool-researcher
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      RESEARCH_INTERVAL_SECONDS: "3600"
+    volumes:
+      - ./data:/app/data:ro
+      - research-work:/work
+    restart: unless-stopped
+
+volumes:
+  research-work:

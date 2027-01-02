@@ -1,0 +1,13 @@
+FROM python:3.15-alpine@sha256:20a82dbc2783112ddb91d1534603f802d222a3e63e593cd002eb2ac534e70211
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+WORKDIR /app
+COPY researcher.py research_common.py ./
+RUN python -m pip uninstall --yes pip \
+    && addgroup -S -g 1000 deathpool && adduser -S -D -H -u 1000 -G deathpool deathpool \
+    && mkdir /work && chown 1000:1000 /work
+USER 1000:1000
+
+CMD ["python", "researcher.py"]

@@ -95,10 +95,10 @@ a:hover { background: #dddddd; }
 .score { text-align: center; font-size: 1.4rem; color: var(--ink); }
 .status { border: 1px solid var(--line); padding: 8px; background: #fff; }
 .player { margin-top: 28px; }
-.draft-order { margin-top: 24px; }
+.draft-order, .social-picks { margin-top: 24px; }
 .picks tr.dead { background: var(--dead); }
-.picks tr.dead td:first-child::after { content: " X"; color: var(--ink); font-weight: bold; }
 .picks tr.alive { background: var(--alive); }
+.picks tr.unknown { background: #fff; }
 blockquote { border: 2px solid var(--line); background: #fff; padding: 10px; }
 pre { overflow-x: auto; border: 2px inset #aaa; background: #eee; padding: 12px; }
 

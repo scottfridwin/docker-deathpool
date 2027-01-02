@@ -10,6 +10,8 @@
   <li>Still living at year's end earns zero points.</li>
   <li>Social picks give points to everyone!</li>
 </ol>
+<p>YUC is 100 minus age at death, summed for a player's individual picks. Higher YUC breaks score ties; social picks do not contribute YUC. A qualifying death without complete dates contributes zero YUC.</p>
+<p>Research is automatic. Unknown selections do not score; check the research update time and verify results before relying on them.</p>
 
 <h2>Data format</h2>
 <p>The website is controlled entirely by JSON files in <code>data/years/</code>. Restarting the container is not required; refresh the page after editing.</p>
@@ -23,14 +25,16 @@
     {
       "position": 1,
       "player": "S",
-      "selection": "John Doe"
+      "selection": "John Doe",
+      "wikipedia_title": "John Doe (actor)"
     }
   ],
   "socials": [
     {
       "selection": "Jane Doe",
-      "value": "100"
+      "value": 100
     }
   ]
 }</pre>
+<p>Players are determined from draft picks. The researcher uses each selection as an exact Wikipedia title; optionally set <code>wikipedia_title</code> to choose a different page. Each social pick that dies in the pool year awards its <code>value</code> to every player; values must be non-negative integers (numbers or digit strings). Manual <code>dead</code> fields are ignored.</p>
 {% endblock %}
