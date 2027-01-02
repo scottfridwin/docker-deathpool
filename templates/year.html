@@ -1,5 +1,10 @@
 {% extends "base.html" %}
 {% block title %}{{ data.year }} Death Pool Results{% endblock %}
+{% macro pick_status(pick) -%}
+  {% if pick.status == "dead" %}<b>(DEAD {{ pick.death_year }})</b>
+  {% elif pick.status == "alive" %}(ALIVE)
+  {% else %}(UNKNOWN){% endif %}
+{%- endmacro %}
 
 {% block content %}
 <h2>{{ data.title or (data.year ~ " Results") }}</h2>
@@ -7,36 +12,59 @@
 {% if data.summary %}
 <blockquote>{{ data.summary }}</blockquote>
 {% endif %}
+<p>Research updated: {{ researched_at or "Not yet available" }}. Unknown selections do not score.</p>
+{% if research_error %}
+<p class="status">Research update failed: {{ research_error }}</p>
+{% endif %}
 
 <table class="leaderboard" cellspacing="4" cellpadding="6">
   <thead>
-    <tr><th>Rank</th><th>Player</th><th>Deaths</th></tr>
+    <tr><th>Rank</th><th>Player</th><th>Score</th><th>YUC</th></tr>
   </thead>
   <tbody>
     {% for participant in participants %}
     <tr>
-      <td>{{ loop.index }}</td>
+      <td>{{ participant.rank }}</td>
       <td><b>{{ participant.name }}</b></td>
       <td class="score">{{ participant.score }}</td>
+      <td class="score">{{ participant.yuc }}</td>
     </tr>
     {% endfor %}
   </tbody>
 </table>
 
-{% if data.picks is defined %}
+{% if draft_picks is not none %}
 <section class="draft-order">
   <h3>Draft order</h3>
   <table class="picks draft-picks" cellspacing="2" cellpadding="4">
     <thead>
-      <tr><th>#</th><th>Player</th><th>Selection</th><th>Result</th></tr>
+      <tr><th>#</th><th>Player</th><th>Selection</th></tr>
     </thead>
     <tbody>
-      {% for pick in data.picks | sort(attribute='position') %}
-      <tr class="{{ 'dead' if pick.dead else 'alive' }}">
+      {% for pick in draft_picks | sort(attribute='position') %}
+      <tr class="{{ pick.status }}">
         <td>{{ pick.position }}</td>
         <td><b>{{ pick.player }}</b></td>
-        <td>{{ pick.selection }}</td>
-        <td>{% if pick.dead %}DEAD{% else %}Survived{% endif %}</td>
+        <td>{{ pick.selection }} {{ pick_status(pick) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+{% if social_picks %}
+<section class="social-picks">
+  <h3>Social picks</h3>
+  <table class="picks" cellspacing="2" cellpadding="4">
+    <thead>
+      <tr><th>Selection</th><th>Points</th></tr>
+    </thead>
+    <tbody>
+      {% for pick in social_picks %}
+      <tr class="{{ pick.status }}">
+        <td>{{ pick.selection }} {{ pick_status(pick) }}</td>
+        <td>{{ pick.value }}</td>
       </tr>
       {% endfor %}
     </tbody>
@@ -50,15 +78,12 @@
   {% if participant.picks %}
   <table class="picks" cellspacing="2" cellpadding="4">
     <thead>
-      <tr><th>Character</th><th>Series</th><th>Result</th><th>Notes</th></tr>
+      <tr><th>Character</th></tr>
     </thead>
     <tbody>
       {% for pick in participant.picks %}
-      <tr class="{{ 'dead' if pick.dead else 'alive' }}">
-        <td><b>{{ pick.character }}</b></td>
-        <td>{{ pick.series or "-" }}</td>
-        <td>{% if pick.dead %}DEAD{% else %}Survived{% endif %}</td>
-        <td>{{ pick.notes or "-" }}</td>
+      <tr class="{{ pick.status }}">
+        <td><b>{{ pick.character }}</b> {{ pick_status(pick) }}</td>
       </tr>
       {% endfor %}
     </tbody>

@@ -1,11 +1,10 @@
 :root {
-  --ink: #24262b;
-  --paper: #f4f1e8;
-  --navy: #263b57;
-  --burgundy: #7a3035;
-  --line: #aaa69a;
-  --dead: #ead8d8;
-  --alive: #dce6dc;
+  --ink: #222222;
+  --paper: #f4f4f4;
+  --dark: #3f3f3f;
+  --line: #a0a0a0;
+  --dead: #cfcfcf;
+  --alive: #ededed;
 }
 
 * { box-sizing: border-box; }
@@ -13,10 +12,9 @@
 body {
   margin: 0;
   color: var(--ink);
-  background-color: #dedbd1;
-  background-image: url("/static/skulls.svg");
+  background-color: #c7c7c7;
+  background-image: url("/static/skullandcrossbones.png");
   background-repeat: repeat;
-  background-size: 96px 96px;
   font-family: "Trebuchet MS", Arial, sans-serif;
 }
 
@@ -31,13 +29,13 @@ body {
 header {
   text-align: center;
   border-bottom: 3px solid var(--ink);
-  background: #c7c8c2;
+  background: #d5d5d5;
 }
 
 header marquee {
   padding: 4px;
   color: #fff;
-  background: var(--burgundy);
+  background: var(--ink);
   font-family: "Courier New", monospace;
   font-weight: bold;
 }
@@ -49,13 +47,13 @@ header h1 {
   text-shadow: 2px 2px 0 #fff;
 }
 
-header h1 a { color: var(--navy); text-decoration: none; }
-.tagline { font-weight: bold; color: var(--burgundy); }
+header h1 a { color: var(--ink); text-decoration: none; }
+.tagline { font-weight: bold; color: var(--dark); }
 
 nav {
   padding: 8px;
   text-align: center;
-  background: var(--navy);
+  background: var(--dark);
   color: #fff;
   border-bottom: 2px solid var(--ink);
 }
@@ -66,17 +64,17 @@ footer { text-align: center; padding: 10px; background: #ddd; }
 .counter { font-family: monospace; }
 
 h2 {
-  color: var(--burgundy);
+  color: var(--ink);
   border-bottom: 2px solid var(--line);
   padding: 4px;
 }
 
 h3 { border-bottom: 1px dotted var(--line); }
-a:visited { color: #5d4c65; }
-a:hover { background: #ddd8c6; }
+a:visited { color: #555555; }
+a:hover { background: #dddddd; }
 
 .welcome { border: 2px solid var(--line); background: #fff; }
-.corner { width: 70px; font-size: 48px; text-align: center; color: #fff; background: var(--navy); }
+.corner { width: 70px; font-size: 48px; text-align: center; color: #fff; background: var(--dark); }
 .year-list { font-size: 1.25rem; line-height: 2; }
 
 .leaderboard, .picks {
@@ -87,20 +85,20 @@ a:hover { background: #ddd8c6; }
 }
 
 .leaderboard th, .picks th {
-  background: var(--navy);
+  background: var(--dark);
   color: white;
   border: 1px solid #fff;
 }
 
 .leaderboard td, .picks td { border: 1px solid #999; }
-.leaderboard tr:nth-child(even) { background: #e9edf0; }
-.score { text-align: center; font-size: 1.4rem; color: var(--burgundy); }
+.leaderboard tr:nth-child(even) { background: #e6e6e6; }
+.score { text-align: center; font-size: 1.4rem; color: var(--ink); }
 .status { border: 1px solid var(--line); padding: 8px; background: #fff; }
 .player { margin-top: 28px; }
-.draft-order { margin-top: 24px; }
+.draft-order, .social-picks { margin-top: 24px; }
 .picks tr.dead { background: var(--dead); }
-.picks tr.dead td:first-child::after { content: " X"; color: var(--burgundy); font-weight: bold; }
 .picks tr.alive { background: var(--alive); }
+.picks tr.unknown { background: #fff; }
 blockquote { border: 2px solid var(--line); background: #fff; padding: 10px; }
 pre { overflow-x: auto; border: 2px inset #aaa; background: #eee; padding: 12px; }
 

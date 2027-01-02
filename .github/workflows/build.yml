@@ -23,6 +23,7 @@ permissions:
 
 env:
   IMAGE: ghcr.io/${{ github.repository_owner }}/deathpool
+  RESEARCHER_IMAGE: ghcr.io/${{ github.repository_owner }}/deathpool-researcher
   PLATFORMS: linux/amd64,linux/arm64
 
 jobs:
@@ -80,6 +81,16 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+      - name: Build researcher image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        with:
+          context: .
+          file: Dockerfile.researcher
+          platforms: ${{ env.PLATFORMS }}
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
   # ----------------------------------------------------------
   # Publish: push :main and :sha-<commit> for every build of main
   # ----------------------------------------------------------
@@ -95,6 +106,7 @@ jobs:
       attestations: write
     outputs:
       digest: ${{ steps.build.outputs.digest }}
+      researcher_digest: ${{ steps.build-researcher.outputs.digest }}
 
     steps:
       - name: Checkout repository
@@ -140,11 +152,42 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+      - name: Researcher image metadata
+        id: researcher-meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6
+        with:
+          images: ${{ env.RESEARCHER_IMAGE }}
+          tags: |
+            type=raw,value=main
+            type=sha,prefix=sha-,format=short
+
+      - name: Build and push researcher
+        id: build-researcher
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        with:
+          context: .
+          file: Dockerfile.researcher
+          platforms: ${{ env.PLATFORMS }}
+          push: true
+          tags: ${{ steps.researcher-meta.outputs.tags }}
+          labels: ${{ steps.researcher-meta.outputs.labels }}
+          provenance: mode=max
+          sbom: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
       - name: Attest build provenance
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
         with:
           subject-name: ${{ env.IMAGE }}
           subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
+
+      - name: Attest researcher build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4
+        with:
+          subject-name: ${{ env.RESEARCHER_IMAGE }}
+          subject-digest: ${{ steps.build-researcher.outputs.digest }}
           push-to-registry: true
 
   # ----------------------------------------------------------
@@ -173,7 +216,7 @@ jobs:
           BODY="$(git log -1 --format=%b)"
           echo "Subject: ${SUBJECT}"
           echo "Changed files:"; echo "${CHANGED}"
-          if grep -qE '^(Dockerfile|requirements\.txt|app\.py|wsgi\.py|data/|static/|templates/)' <<< "$CHANGED"; then
+          if grep -qE '^(Dockerfile|requirements\.txt|app\.py|wsgi\.py|researcher\.py|research_common\.py|data/|static/|templates/)' <<< "$CHANGED"; then
             echo "release=true" >> "$GITHUB_OUTPUT"
           else
             echo "release=false" >> "$GITHUB_OUTPUT"
@@ -251,6 +294,7 @@ jobs:
         env:
           TAG: ${{ steps.version.outputs.tag }}
           DIGEST: ${{ needs.publish.outputs.digest }}
+          RESEARCHER_DIGEST: ${{ needs.publish.outputs.researcher_digest }}
         run: |
           VERSION="${TAG#v}"
           docker buildx imagetools create \
@@ -259,31 +303,34 @@ jobs:
             -t "${IMAGE}:${VERSION%%.*}" \
             -t "${IMAGE}:latest" \
             "${IMAGE}@${DIGEST}"
-
-      - name: Create git tag
-        env:
-          TAG: ${{ steps.version.outputs.tag }}
-        run: |
-          git tag "$TAG"
-          git push origin "$TAG"
+          docker buildx imagetools create \
+            -t "${RESEARCHER_IMAGE}:${VERSION}" \
+            -t "${RESEARCHER_IMAGE}:${VERSION%.*}" \
+            -t "${RESEARCHER_IMAGE}:${VERSION%%.*}" \
+            -t "${RESEARCHER_IMAGE}:latest" \
+            "${RESEARCHER_IMAGE}@${RESEARCHER_DIGEST}"
 
       - name: Write release notes header
         env:
           TAG: ${{ steps.version.outputs.tag }}
           DIGEST: ${{ needs.publish.outputs.digest }}
+          RESEARCHER_DIGEST: ${{ needs.publish.outputs.researcher_digest }}
         run: |
           {
             echo '```sh'
             echo "docker pull ${IMAGE}:${TAG#v}"
+            echo "docker pull ${RESEARCHER_IMAGE}:${TAG#v}"
             echo '```'
             echo
             echo "Digest: \`${DIGEST}\`"
+            echo "Researcher digest: \`${RESEARCHER_DIGEST}\`"
           } > "${RUNNER_TEMP}/notes.md"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3
         with:
           tag_name: ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           name: ${{ steps.version.outputs.tag }}
           body_path: ${{ runner.temp }}/notes.md
           generate_release_notes: true

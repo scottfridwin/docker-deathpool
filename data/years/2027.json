@@ -1,25 +1,18 @@
 {
   "year": 2027,
-  "title": "The 2027 Fictional Character Death Pool",
+  "title": "The 2027 Death Pool",
   "status": "In progress",
   "summary": "The wheel of fate is currently spinning.",
-  "players": ["Alex", "Jamie"],
   "picks": [
     {
       "position": 1,
       "player": "Alex",
-      "selection": "Velora",
-      "series": "The Neon Kingdom",
-      "dead": false,
-      "notes": ""
+      "selection": "Velora"
     },
     {
       "position": 2,
       "player": "Jamie",
-      "selection": "Dr. Meridian",
-      "series": "Parallel Lab",
-      "dead": false,
-      "notes": ""
+      "selection": "Dr. Meridian"
     }
   ]
 }
